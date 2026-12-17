@@ -11,7 +11,7 @@ jobs:
     name: Coding standard and static analysis
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -36,7 +36,7 @@ jobs:
         php: ['8.2', '8.3', '8.4']
         stability: [prefer-stable, prefer-lowest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -53,7 +53,7 @@ jobs:
     name: Release zip builds
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -63,7 +63,7 @@ jobs:
       - name: Build
         run: bin/build-zip.sh build/ruvelo_securityalerts.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ruvelo_securityalerts-zip
           path: build/ruvelo_securityalerts.zip
@@ -108,7 +108,7 @@ jobs:
       ARTIFACTS: ${{ github.workspace }}/artifacts
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -118,7 +118,7 @@ jobs:
           coverage: none
           tools: composer:v2
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ruvelo_securityalerts-zip
           path: dist
@@ -252,7 +252,7 @@ jobs:
           tail -n 60 "$RUNNER_TEMP/server.log" 2>/dev/null || true
           tail -n 80 shop/var/logs/*.log 2>/dev/null || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: backoffice-${{ matrix.prestashop }}
