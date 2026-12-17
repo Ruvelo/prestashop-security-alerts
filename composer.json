@@ -12,12 +12,6 @@
             "role": "Developer"
         }
     ],
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/Ruvelo/security-advisories"
-        }
-    ],
     "require": {
         "php": ">=8.2",
         "nyholm/psr7": "^1.8",
