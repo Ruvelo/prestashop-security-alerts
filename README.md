@@ -130,7 +130,7 @@ bin/console ruvelo:security-alerts:check --dry-run --json --fail-on=exploited > 
 
 `composer check` runs the PrestaShop coding standard, PHPStan level 6 (against small PrestaShop stubs, so no shop is needed) and the unit tests, exactly as CI does. The unit tests never touch the network: a mock PSR-18 client serves real recorded Friends of Presta pages, and a fake Valtry signs its answers with a key made for the test. CI also installs real PrestaShops and the release zip. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
 
-`bin/build-zip.sh` builds the installable zip, with its own `vendor/`. Until `ruvelo/security-advisories` is on Packagist, `composer.json` points at its GitHub repository.
+`bin/build-zip.sh` builds the installable zip, with its own `vendor/`.
 
 ## Credits
 

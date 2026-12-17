@@ -1,7 +1,7 @@
 """A throwaway SMTP server for CI: writes every message it receives to a directory as .eml."""
-import asyncio
 import os
 import sys
+import threading
 import time
 
 from aiosmtpd.controller import Controller
@@ -21,7 +21,8 @@ class Sink:
 controller = Controller(Sink(), hostname="127.0.0.1", port=1025)
 controller.start()
 print("smtp sink on 127.0.0.1:1025, writing to", target, flush=True)
+# The controller serves from its own thread; this one only has to stay alive.
 try:
-    asyncio.get_event_loop().run_forever()
+    threading.Event().wait()
 except KeyboardInterrupt:
     controller.stop()

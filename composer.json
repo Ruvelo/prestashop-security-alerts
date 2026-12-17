@@ -12,12 +12,6 @@
             "role": "Developer"
         }
     ],
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/Ruvelo/security-advisories"
-        }
-    ],
     "require": {
         "php": ">=8.2",
         "nyholm/psr7": "^1.8",
@@ -26,7 +20,7 @@
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/phpstan": "^2.0",
-        "phpunit/phpunit": "^11.5",
+        "phpunit/phpunit": "^11.5 || ^12.0 || ^13.5",
         "prestashop/php-dev-tools": "^5.0"
     },
     "autoload": {
